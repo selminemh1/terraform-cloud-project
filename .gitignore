@@ -1,0 +1,27 @@
+# --- Terraform ---
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+*.tfplan
+tfplan
+plan.txt
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# --- Variables (peuvent contenir des secrets) ---
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# --- Secrets ---
+.env
+*.pem
+*.key
+credentials
