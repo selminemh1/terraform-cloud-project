@@ -31,3 +31,7 @@ output "instance_profile_name" {
   description = "Profil IAM des instances."
   value       = module.security.instance_profile_name
 }
+output "alb_url" {
+  description = "URL publique de l'application."
+  value       = "http://${module.load_balancer.alb_dns_name}"
+}
