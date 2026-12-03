@@ -17,3 +17,17 @@ output "db_subnet_ids" {
   description = "Subnets base de donnees."
   value       = module.network.db_subnet_ids
 }
+
+output "security_group_ids" {
+  description = "Security Groups ALB / App / DB."
+  value = {
+    alb = module.security.alb_sg_id
+    app = module.security.app_sg_id
+    db  = module.security.db_sg_id
+  }
+}
+
+output "instance_profile_name" {
+  description = "Profil IAM des instances."
+  value       = module.security.instance_profile_name
+}
