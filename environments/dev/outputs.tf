@@ -39,3 +39,12 @@ output "asg_name" {
   description = "Nom de l'Auto Scaling Group."
   value       = module.compute.asg_name
 }
+output "db_address" {
+  description = "Adresse privee de la base."
+  value       = module.database.db_address
+}
+
+output "assets_bucket" {
+  description = "Bucket de ressources."
+  value       = module.storage.bucket_name
+}

@@ -49,3 +49,21 @@ module "compute" {
   desired_capacity      = var.desired_capacity
   tags                  = local.common_tags
 }
+module "database" {
+  source = "../../modules/database"
+
+  name_prefix    = local.name_prefix
+  db_subnet_ids  = module.network.db_subnet_ids
+  db_sg_id       = module.security.db_sg_id
+  instance_class = var.db_instance_class
+  db_password    = var.db_password
+  multi_az       = var.db_multi_az
+}
+
+module "storage" {
+  source = "../../modules/storage"
+
+  name_prefix = local.name_prefix
+  aws_region  = var.aws_region
+  tags        = local.common_tags
+}

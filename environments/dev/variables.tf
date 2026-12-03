@@ -82,3 +82,20 @@ variable "desired_capacity" {
   type        = number
   default     = 2
 }
+variable "db_password" {
+  description = "Mot de passe RDS (via TF_VAR_db_password, jamais dans un fichier)."
+  type        = string
+  sensitive   = true
+}
+
+variable "db_instance_class" {
+  description = "Classe RDS."
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "db_multi_az" {
+  description = "RDS Multi-AZ."
+  type        = bool
+  default     = false
+}
