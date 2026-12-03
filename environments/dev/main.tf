@@ -1,6 +1,6 @@
 locals {
   name_prefix = "${var.project_name}-${var.environment}"
-
+  is_prod     = var.environment == "prod"
   common_tags = {
     Project     = var.project_name
     Environment = var.environment
@@ -27,12 +27,12 @@ module "security" {
   vpc_id      = module.network.vpc_id
 }
 module "load_balancer" {
-  source = "../../modules/load-balancer"
-
-  name_prefix       = local.name_prefix
-  vpc_id            = module.network.vpc_id
-  public_subnet_ids = module.network.public_subnet_ids
-  alb_sg_id         = module.security.alb_sg_id
+  source                     = "../../modules/load-balancer"
+  enable_deletion_protection = local.is_prod
+  name_prefix                = local.name_prefix
+  vpc_id                     = module.network.vpc_id
+  public_subnet_ids          = module.network.public_subnet_ids
+  alb_sg_id                  = module.security.alb_sg_id
 }
 module "compute" {
   source = "../../modules/compute"
@@ -52,12 +52,15 @@ module "compute" {
 module "database" {
   source = "../../modules/database"
 
-  name_prefix    = local.name_prefix
-  db_subnet_ids  = module.network.db_subnet_ids
-  db_sg_id       = module.security.db_sg_id
-  instance_class = var.db_instance_class
-  db_password    = var.db_password
-  multi_az       = var.db_multi_az
+  name_prefix             = local.name_prefix
+  db_subnet_ids           = module.network.db_subnet_ids
+  db_sg_id                = module.security.db_sg_id
+  instance_class          = var.db_instance_class
+  db_password             = var.db_password
+  multi_az                = var.db_multi_az
+  deletion_protection     = local.is_prod
+  skip_final_snapshot     = !local.is_prod
+  backup_retention_period = local.is_prod ? 7 : 1
 }
 
 module "storage" {
