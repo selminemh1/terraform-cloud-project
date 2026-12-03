@@ -35,3 +35,7 @@ output "alb_url" {
   description = "URL publique de l'application."
   value       = "http://${module.load_balancer.alb_dns_name}"
 }
+output "asg_name" {
+  description = "Nom de l'Auto Scaling Group."
+  value       = module.compute.asg_name
+}
