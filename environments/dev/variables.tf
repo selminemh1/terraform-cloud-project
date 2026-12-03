@@ -1,0 +1,61 @@
+variable "aws_region" {
+  description = "Region AWS (Learner Lab : us-east-1 ou us-west-2)."
+  type        = string
+  default     = "us-east-1"
+
+  validation {
+    condition     = contains(["us-east-1", "us-west-2"], var.aws_region)
+    error_message = "Learner Lab : seules us-east-1 et us-west-2 sont autorisees."
+  }
+}
+
+variable "project_name" {
+  description = "Prefixe de nommage."
+  type        = string
+}
+
+variable "environment" {
+  description = "Nom de l'environnement."
+  type        = string
+
+  validation {
+    condition     = contains(["dev", "test", "prod"], var.environment)
+    error_message = "environment doit valoir dev, test ou prod."
+  }
+}
+
+variable "owner" {
+  description = "Responsable des ressources (tag Owner)."
+  type        = string
+}
+
+variable "vpc_cidr" {
+  description = "Bloc reseau principal."
+  type        = string
+}
+
+variable "azs" {
+  description = "Zones de disponibilite."
+  type        = list(string)
+}
+
+variable "public_subnet_cidrs" {
+  description = "CIDR des subnets publics."
+  type        = list(string)
+}
+
+variable "app_subnet_cidrs" {
+  description = "CIDR des subnets applicatifs."
+  type        = list(string)
+}
+
+variable "db_subnet_cidrs" {
+  description = "CIDR des subnets base de donnees."
+  type        = list(string)
+}
+
+variable "single_nat_gateway" {
+  description = "Un seul NAT (true) ou un par zone (false)."
+  type        = bool
+  default     = true
+}
